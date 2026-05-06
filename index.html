@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Higgsfield Studio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0c0c;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --surface3: #262626;
+      --surface4: #2e2e2e;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --border3: rgba(255,255,255,0.2);
+      --text: #efefef;
+      --text2: #999;
+      --text3: #555;
+      --accent: #e8c547;
+      --accent2: #c9a832;
+      --accent3: #a88520;
+      --accent-bg: rgba(232,197,71,0.08);
+      --accent-border: rgba(232,197,71,0.25);
+      --green: #4caf7d;
+      --green-bg: rgba(76,175,125,0.1);
+      --red: #e05c5c;
+      --red-bg: rgba(224,92,92,0.1);
+      --blue: #5c9fe0;
+      --blue-bg: rgba(92,159,224,0.1);
+      --r: 8px;
+      --r-sm: 5px;
+      --r-lg: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 1rem 5rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 0;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 1px;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border2);
+      color: var(--text2);
+      background: var(--surface);
+    }
+
+    /* ── LAYOUT ── */
+    .main {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text2);
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--surface3);
+      border: 0.5px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text2);
+    }
+
+    .step-num.done {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .section-body { padding: 18px; }
+
+    /* ── API KEY ── */
+    .key-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .key-row input {
+      flex: 1;
+    }
+
+    /* ── INPUTS ── */
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--surface2);
+      border: 0.5px solid var(--border2);
+      border-radius: var(--r-sm);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      line-height: 1.5;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    select option { background: #1e1e1e; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 0.5px solid var(--border2);
+      background: var(--surface3);
+      color: var(--text2);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: var(--surface4); color: var(--text); border-color: var(--border3); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-accent:hover { background: var(--accent2); border-color: var(--accent2); color: #000; }
+    .btn-accent:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border2);
+      color: var(--text2);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11px;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border-radius: var(--r-sm);
+    }
+
+    /* ── UPLOAD ZONE ── */
+    .upload-zone {
+      border: 1px dashed var(--border2);
+      border-radius: var(--r);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .upload-zone input { display: none; }
+
+    .upload-icon {
+      width: 38px;
+      height: 38px;
+      border: 0.5px solid var(--border2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 16px;
+      color: var(--text2);
+    }
+
+    .upload-zone p {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .upload-zone strong { color: var(--accent); font-weight: 600; }
+
+    /* ── PREVIEWS ── */
+    .previews {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 0.5px solid var(--border2);
+      flex-shrink: 0;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-item .remove {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 17px;
+      height: 17px;
+      font-size: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-label {
+      font-size: 10px;
+      color: var(--text3);
+      text-align: center;
+      margin-top: 3px;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-wrap { display: flex; flex-direction: column; align-items: center; }
+
+    /* ── PRODUCT DESCRIBE ── */
+    .describe-hint {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .describe-hint span { color: var(--accent); }
+
+    /* ── SHOT BUILDER ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    /* ── SHOT TYPE PILLS ── */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border2);
+      background: var(--surface2);
+      color: var(--text2);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .pill:hover { border-color: var(--border3); color: var(--text); }
+
+    .pill.active {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* ── PROMPT AREA ── */
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .prompt-status {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .prompt-status.generating {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 0.5px solid rgba(92,159,224,0.3);
+    }
+
+    .prompt-status.ready {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 0.5px solid rgba(76,175,125,0.3);
+    }
+
+    .prompt-status.idle {
+      background: var(--surface3);
+      color: var(--text3);
+      border: 0.5px solid var(--border);
+    }
+
+    .prompt-textarea {
+      min-height: 110px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .prompt-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* ── GENERATE SECTION ── */
+    .gen-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .generate-btn-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ── STATUS ── */
+    .status-bar {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+      margin-top: 12px;
+    }
+
+    .status-bar.info {
+      background: var(--blue-bg);
+      border: 0.5px solid rgba(92,159,224,0.25);
+      color: var(--blue);
+      display: block;
+    }
+
+    .status-bar.success {
+      background: var(--green-bg);
+      border: 0.5px solid rgba(76,175,125,0.25);
+      color: var(--green);
+      display: block;
+    }
+
+    .status-bar.error {
+      background: var(--red-bg);
+      border: 0.5px solid rgba(224,92,92,0.25);
+      color: var(--red);
+      display: block;
+    }
+
+    /* ── PROGRESS STEPS ── */
+    .progress-steps {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .progress-steps.visible { display: flex; }
+
+    .ps { display: flex; align-items: center; gap: 4px; }
+    .ps-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--surface4); flex-shrink: 0; }
+    .ps.active .ps-dot { background: var(--blue); }
+    .ps.done .ps-dot { background: var(--green); }
+    .ps.active { color: var(--blue); }
+    .ps.done { color: var(--green); }
+    .ps-sep { color: var(--text3); }
+
+    /* ── RESULT ── */
+    .result-box {
+      background: var(--surface2);
+      border: 0.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+      font-size: 12px;
+      font-family: monospace;
+      color: var(--accent);
+      display: none;
+      margin-top: 10px;
+      line-height: 1.8;
+      word-break: break-all;
+    }
+
+    /* ── HISTORY ── */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--surface2);
+      border: 0.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .history-item .hi-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .history-item .hi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .history-item .hi-time {
+      font-size: 10px;
+      color: var(--text3);
+    }
+
+    .history-item .hi-prompt {
+      font-size: 12px;
+      color: var(--text2);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .history-item .hi-jobid {
+      font-size: 10px;
+      font-family: monospace;
+      color: var(--text3);
+      margin-top: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text3);
+      font-size: 13px;
+    }
+
+    /* ── HELPER TEXT ── */
+    .helper {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .helper a { color: var(--accent); text-decoration: none; }
+    .helper a:hover { text-decoration: underline; }
+
+    /* ── DIVIDER ── */
+    hr {
+      border: none;
+      border-top: 0.5px solid var(--border);
+      margin: 14px 0;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 14px 18px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .tab {
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      color: var(--text3);
+      border: none;
+      background: none;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .tab:hover { color: var(--text2); background: var(--surface2); }
+    .tab.active { color: var(--text); background: var(--surface3); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── CUSTOM SHOT BUILDER ── */
+    .shot-builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 3rem;
+      font-size: 11px;
+      color: var(--text3);
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .grid-2, .grid-3, .gen-settings, .shot-builder-grid { grid-template-columns: 1fr; }
+      .key-row { flex-direction: column; }
+    }
+
+    /* ── SPINNER ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(92,159,224,0.3);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">⚡</div>
+    <div>
+      <div class="logo-text">Higgsfield Studio</div>
+      <div class="logo-sub">AI product photography generator</div>
+    </div>
+  </div>
+  <div class="nav-badge">Powered by Claude + Higgsfield</div>
+</nav>
+
+<div class="main">
+
+  <!-- STEP 1: API KEY -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" id="step1num">1</div>
+        API Keys
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label">Anthropic API Key</div>
+          <div class="key-row">
+            <input type="password" id="anthropicKey" placeholder="sk-ant-api03-..." oninput="onKeyChange()">
+            <button class="btn btn-sm" onclick="toggleVis('anthropicKey', this)">Show</button>
+          </div>
+          <p class="helper">Get yours at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+        </div>
+        <div class="field">
+          <div class="field-label">Higgsfield API Key</div>
+          <div class="key-row">
+            <input type="password" id="higgsfieldKey" placeholder="hf-..." oninput="onKeyChange()">
+            <button class="btn btn-sm" onclick="toggleVis('higgsfieldKey', this)">Show</button>
+          </div>
+          <p class="helper">Get yours at <a href="https://higgsfield.ai" target="_blank">higgsfield.ai</a> → Settings</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: REFERENCE IMAGES -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" id="step2num">2</div>
+        Reference Images
+      </div>
+      <span style="font-size:11px;color:var(--text3)" id="imgCount">0 images</span>
+    </div>
+    <div class="section-body">
+      <div class="upload-zone" id="uploadZone"
+        onclick="document.getElementById('fileInput').click()"
+        ondragover="onDragOver(event)"
+        ondragleave="onDragLeave(event)"
+        ondrop="onDrop(event)">
+        <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFiles(this.files)">
+        <div class="upload-icon">↑</div>
+        <p><strong>Click to upload</strong> or drag and drop<br>
+        Any product — clothing, accessories, homeware, beauty</p>
+      </div>
+      <div class="previews" id="previews"></div>
+    </div>
+  </div>
+
+  <!-- STEP 3: DESCRIBE PRODUCT -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" id="step3num">3</div>
+        Describe Your Product
+      </div>
+    </div>
+    <div class="section-body">
+      <textarea id="productDesc" placeholder="e.g. A deep black velvet Hufflepuff bathrobe with gold embroidered badger crest and 'HUFFLEPUFF' text on the left chest, structured hood with no drawstrings, ribbed cuffs, tied sash belt, knee-length..." rows="3"></textarea>
+      <p class="describe-hint">Be specific — <span>color, material, texture, logo/embroidery, length, details</span>. The more detail you give, the better the prompt Claude writes.</p>
+    </div>
+  </div>
+
+  <!-- STEP 4: SHOT BUILDER -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" id="step4num">4</div>
+        Shot Builder
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('quick', this)">Quick shots</button>
+      <button class="tab" onclick="switchTab('custom', this)">Custom shot</button>
+    </div>
+
+    <div class="section-body">
+
+      <!-- QUICK TAB -->
+      <div id="tab-quick" class="tab-content active">
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="field">
+            <div class="field-label">Gender / Model</div>
+            <select id="gender">
+              <option value="woman">Woman</option>
+              <option value="man">Man</option>
+              <option value="both">Both (two shots)</option>
+              <option value="unspecified">No preference</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label">Setting / Background</div>
+            <select id="setting">
+              <option value="white studio">White seamless studio</option>
+              <option value="light grey studio">Light grey studio</option>
+              <option value="cozy home interior">Cozy home interior</option>
+              <option value="minimal bedroom">Minimal bedroom</option>
+              <option value="modern kitchen">Modern kitchen</option>
+              <option value="outdoor natural light">Outdoor natural light</option>
+              <option value="dark moody studio">Dark moody studio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px">
+          <div class="field-label">Shot Type</div>
+          <div class="pill-group" id="shotPills"></div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px">
+          <div class="field-label">Vibe / Mood</div>
+          <div class="pill-group" id="vibePills"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Extra details (optional)</div>
+          <input type="text" id="extraDetails" placeholder="e.g. hood up, arms wide open, holding a coffee mug, barefoot...">
+        </div>
+      </div>
+
+      <!-- CUSTOM TAB -->
+      <div id="tab-custom" class="tab-content">
+        <div class="shot-builder-grid">
+          <div class="field">
+            <div class="field-label">Shot type description</div>
+            <input type="text" id="customShot" placeholder="e.g. back view showing logo">
+          </div>
+          <div class="field">
+            <div class="field-label">Model description</div>
+            <input type="text" id="customModel" placeholder="e.g. young woman, smiling">
+          </div>
+          <div class="field">
+            <div class="field-label">Background / setting</div>
+            <input type="text" id="customBg" placeholder="e.g. white studio, cozy bedroom">
+          </div>
+          <div class="field">
+            <div class="field-label">Mood / style</div>
+            <input type="text" id="customMood" placeholder="e.g. editorial, fun, luxury">
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Anything else?</div>
+          <input type="text" id="customExtra" placeholder="e.g. barefoot, hood up, coffee in hand, motion blur...">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- STEP 5: PROMPT -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" id="step5num">5</div>
+        AI Prompt
+      </div>
+      <span class="prompt-status idle" id="promptStatus">Not generated</span>
+    </div>
+    <div class="section-body">
+      <div class="prompt-header" style="margin-bottom:8px">
+        <span style="font-size:11px;color:var(--text3)">Claude writes the prompt — you can edit it before generating</span>
+      </div>
+      <textarea class="prompt-textarea" id="promptBox" placeholder="Click 'Write prompt with Claude' below to auto-generate, or type your own prompt here..."></textarea>
+      <div class="prompt-actions">
+        <button class="btn btn-accent" id="writePromptBtn" onclick="writePrompt()">✦ Write prompt with Claude</button>
+        <button class="btn btn-outline" onclick="clearPrompt()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6: GENERATE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" id="step6num">6</div>
+        Generate
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="gen-settings">
+        <div class="field">
+          <div class="field-label">Model</div>
+          <select id="modelSelect">
+            <option value="nano_banana_flash">Nano Banana 2 — fast, HQ</option>
+            <option value="gpt_image_2">GPT Image 2 — best text</option>
+            <option value="soul_2">Soul 2.0 — fashion</option>
+            <option value="nano_banana">Nano Banana — budget</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label">Aspect ratio</div>
+          <select id="ratioSelect">
+            <option value="2:3">2:3 — portrait</option>
+            <option value="4:5">4:5 — Instagram</option>
+            <option value="1:1">1:1 — square</option>
+            <option value="9:16">9:16 — stories</option>
+            <option value="3:4">3:4 — product card</option>
+            <option value="16:9">16:9 — landscape</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label">Count</div>
+          <select id="countSelect">
+            <option value="1">1 image</option>
+            <option value="2">2 images</option>
+            <option value="3">3 images</option>
+            <option value="4">4 images</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="generate-btn-wrap">
+        <button class="btn btn-accent" id="generateBtn" onclick="generate()" disabled style="flex:1;padding:12px;font-size:13px;">
+          Generate in Higgsfield →
+        </button>
+      </div>
+
+      <div class="status-bar" id="statusBar">
+        <span id="statusMsg"></span>
+        <div class="progress-steps" id="progressSteps">
+          <div class="ps" id="ps1"><div class="ps-dot"></div>Upload refs</div>
+          <div class="ps-sep">→</div>
+          <div class="ps" id="ps2"><div class="ps-dot"></div>Confirm</div>
+          <div class="ps-sep">→</div>
+          <div class="ps" id="ps3"><div class="ps-dot"></div>Generate</div>
+        </div>
+      </div>
+
+      <div class="result-box" id="resultBox"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title">
+        <div class="step-num" style="background:var(--surface3)">↓</div>
+        Generation History
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="clearHistory()">Clear</button>
+    </div>
+    <div class="section-body">
+      <div class="history-list" id="historyList">
+        <div class="empty-state">No generations yet — your history will appear here</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Higgsfield Studio · Claude + Higgsfield AI · Universal Product Photography Tool</footer>
+
+<script>
+// ── STATE ──
+let uploadedFiles = [];
+let selectedShot = null;
+let selectedVibe = null;
+let activeTab = 'quick';
+let history = JSON.parse(localStorage.getItem('hf_history') || '[]');
+
+const SHOT_TYPES = [
+  { id: 'front', label: 'Front facing' },
+  { id: 'back', label: 'Back view' },
+  { id: 'side', label: 'Side profile' },
+  { id: 'detail', label: 'Detail / closeup' },
+  { id: 'fun', label: 'Fun / movement' },
+  { id: 'hood_up', label: 'Hood / hat on' },
+  { id: 'arms_out', label: 'Arms wide open' },
+  { id: 'lifestyle', label: 'Lifestyle' },
+  { id: 'flat_lay', label: 'Flat lay' },
+  { id: 'action', label: 'Action / sport' },
+];
+
+const VIBES = [
+  { id: 'ecommerce', label: 'E-commerce' },
+  { id: 'editorial', label: 'Editorial' },
+  { id: 'luxury', label: 'Luxury' },
+  { id: 'lifestyle', label: 'Lifestyle' },
+  { id: 'fun', label: 'Fun & playful' },
+  { id: 'minimal', label: 'Minimal' },
+  { id: 'cozy', label: 'Cozy & warm' },
+  { id: 'dynamic', label: 'Dynamic' },
+];
+
+// ── INIT ──
+function init() {
+  renderPills();
+  renderHistory();
+}
+
+// ── PILLS ──
+function renderPills() {
+  document.getElementById('shotPills').innerHTML = SHOT_TYPES.map(s =>
+    `<button class="pill ${selectedShot === s.id ? 'active' : ''}" onclick="selectShot('${s.id}')">${s.label}</button>`
+  ).join('');
+
+  document.getElementById('vibePills').innerHTML = VIBES.map(v =>
+    `<button class="pill ${selectedVibe === v.id ? 'active' : ''}" onclick="selectVibe('${v.id}')">${v.label}</button>`
+  ).join('');
+}
+
+function selectShot(id) { selectedShot = id; renderPills(); }
+function selectVibe(id) { selectedVibe = id; renderPills(); }
+
+// ── TABS ──
+function switchTab(tab, el) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ── KEY TOGGLE ──
+function toggleVis(id, btn) {
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Hide' : 'Show';
+}
+
+function onKeyChange() { checkReady(); }
+
+// ── FILE UPLOAD ──
+function handleFiles(files) {
+  Array.from(files).forEach(f => {
+    if (!uploadedFiles.find(x => x.name === f.name)) uploadedFiles.push(f);
+  });
+  renderPreviews();
+  checkReady();
+}
+
+function renderPreviews() {
+  document.getElementById('imgCount').textContent = uploadedFiles.length + ' image' + (uploadedFiles.length !== 1 ? 's' : '');
+  document.getElementById('previews').innerHTML = uploadedFiles.map((f, i) => {
+    const url = URL.createObjectURL(f);
+    return `<div class="preview-wrap">
+      <div class="preview-item">
+        <img src="${url}" alt="${f.name}">
+        <button class="remove" onclick="removeFile(${i})">✕</button>
+      </div>
+      <div class="preview-label">${f.name}</div>
+    </div>`;
+  }).join('');
+  updateStepIndicators();
+}
+
+function removeFile(i) {
+  uploadedFiles.splice(i, 1);
+  renderPreviews();
+  checkReady();
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.add('drag-over');
+}
+
+function onDragLeave(e) {
+  document.getElementById('uploadZone').classList.remove('drag-over');
+}
+
+function onDrop(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+}
+
+// ── STEP INDICATORS ──
+function updateStepIndicators() {
+  const hasKey = document.getElementById('anthropicKey').value.trim().length > 5;
+  const hasFiles = uploadedFiles.length > 0;
+  const hasDesc = document.getElementById('productDesc').value.trim().length > 0;
+  const hasPrompt = document.getElementById('promptBox').value.trim().length > 0;
+
+  setStepDone('step1num', hasKey);
+  setStepDone('step2num', hasFiles);
+  setStepDone('step3num', hasDesc);
+  setStepDone('step5num', hasPrompt);
+}
+
+function setStepDone(id, done) {
+  document.getElementById(id).classList.toggle('done', done);
+}
+
+// ── READY CHECK ──
+function checkReady() {
+  const hasKey = document.getElementById('anthropicKey').value.trim().length > 5;
+  const hasFiles = uploadedFiles.length > 0;
+  const hasPrompt = document.getElementById('promptBox').value.trim().length > 0;
+  document.getElementById('generateBtn').disabled = !(hasKey && hasFiles && hasPrompt);
+  updateStepIndicators();
+}
+
+document.addEventListener('input', () => checkReady());
+
+// ── WRITE PROMPT WITH CLAUDE ──
+async function writePrompt() {
+  const apiKey = document.getElementById('anthropicKey').value.trim();
+  if (!apiKey) { alert('Please enter your Anthropic API key first.'); return; }
+
+  const productDesc = document.getElementById('productDesc').value.trim();
+  if (!productDesc) { alert('Please describe your product first (Step 3).'); return; }
+
+  const btn = document.getElementById('writePromptBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Writing...';
+  setPromptStatus('generating', 'Claude is writing...');
+
+  const gender = document.getElementById('gender').value;
+  const setting = document.getElementById('setting').value;
+  const extra = document.getElementById('extraDetails').value.trim();
+  const shotLabel = selectedShot ? SHOT_TYPES.find(s => s.id === selectedShot)?.label : 'front facing';
+  const vibeLabel = selectedVibe ? VIBES.find(v => v.id === selectedVibe)?.label : 'e-commerce';
+
+  let shotContext = '';
+  if (activeTab === 'quick') {
+    shotContext = `Shot type: ${shotLabel}
+Gender/model: ${gender}
+Background/setting: ${setting}
+Mood/vibe: ${vibeLabel}
+Extra details: ${extra || 'none'}`;
+  } else {
+    const customShot = document.getElementById('customShot').value;
+    const customModel = document.getElementById('customModel').value;
+    const customBg = document.getElementById('customBg').value;
+    const customMood = document.getElementById('customMood').value;
+    const customExtra = document.getElementById('customExtra').value;
+    shotContext = `Shot type: ${customShot || 'front facing'}
+Model: ${customModel || 'unspecified'}
+Background: ${customBg || 'white studio'}
+Mood: ${customMood || 'professional'}
+Extra: ${customExtra || 'none'}`;
+  }
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 500,
+        messages: [{
+          role: 'user',
+          content: `You are a professional AI image generation prompt engineer specialising in product photography for Higgsfield AI.
+
+Write a single, detailed image generation prompt for the following product and shot requirements.
+
+PRODUCT:
+${productDesc}
+
+SHOT REQUIREMENTS:
+${shotContext}
+
+Rules:
+- Write ONE prompt only, no intro, no explanation, no quotes, no bullet points
+- Start directly with the photography style (e.g. "Commercial product photography..." or "Dynamic lifestyle photography...")
+- Include: shot type, model description if applicable, product details (color, material, key features), background/setting, lighting, mood
+- Be specific about product features — color, texture, embroidery, logos, materials
+- End with the photography style tag (e.g. "professional e-commerce fashion photography")
+- Keep it under 120 words
+- Never use markdown formatting`
+        }]
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json();
+      throw new Error(err.error?.message || 'API error');
+    }
+
+    const data = await resp.json();
+    const promptText = data.content.find(b => b.type === 'text')?.text?.trim() || '';
+
+    if (!promptText) throw new Error('No prompt returned');
+
+    document.getElementById('promptBox').value = promptText;
+    setPromptStatus('ready', 'Prompt ready — edit if needed');
+    checkReady();
+
+  } catch (err) {
+    setPromptStatus('idle', 'Error — try again');
+    alert('Claude error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '✦ Write prompt with Claude';
+  }
+}
+
+function setPromptStatus(type, label) {
+  const el = document.getElementById('promptStatus');
+  el.className = 'prompt-status ' + type;
+  el.textContent = label;
+}
+
+function clearPrompt() {
+  document.getElementById('promptBox').value = '';
+  setPromptStatus('idle', 'Not generated');
+  checkReady();
+}
+
+// ── FILE TO BASE64 ──
+async function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── CALL CLAUDE WITH MCP ──
+async function callClaude(apiKey, message) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-beta': 'mcp-client-2025-04-04'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      mcp_servers: [{ type: 'url', url: 'https://mcp.higgsfield.ai/mcp', name: 'higgsfield' }],
+      messages: [{ role: 'user', content: message }]
+    })
+  });
+  if (!resp.ok) {
+    const e = await resp.json();
+    throw new Error(e.error?.message || 'API error ' + resp.status);
+  }
+  return resp.json();
+}
+
+function extractUUIDs(text) {
+  return (text.match(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/gi) || []);
+}
+
+function extractUploadUrl(text) {
+  const m = text.match(/https:\/\/[^\s"'<>]+\.png[^\s"'<>]*/);
+  return m ? m[0] : null;
+}
+
+function setStatus(msg, type) {
+  const bar = document.getElementById('statusBar');
+  document.getElementById('statusMsg').textContent = msg;
+  bar.className = 'status-bar ' + type;
+}
+
+function setStep(n) {
+  document.getElementById('progressSteps').classList.add('visible');
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('ps' + i);
+    el.className = 'ps' + (i < n ? ' done' : i === n ? ' active' : '');
+  }
+}
+
+// ── GENERATE ──
+async function generate() {
+  const apiKey = document.getElementById('anthropicKey').value.trim();
+  const prompt = document.getElementById('promptBox').value.trim();
+  const model = document.getElementById('modelSelect').value;
+  const ratio = document.getElementById('ratioSelect').value;
+  const count = parseInt(document.getElementById('countSelect').value);
+
+  if (!apiKey || !prompt || uploadedFiles.length === 0) return;
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = 'Working...';
+  document.getElementById('resultBox').style.display = 'none';
+  document.getElementById('progressSteps').classList.remove('visible');
+
+  try {
+    const mediaIds = [];
+
+    for (let i = 0; i < uploadedFiles.length; i++) {
+      const file = uploadedFiles[i];
+      setStatus(`Uploading reference image ${i + 1} of ${uploadedFiles.length}...`, 'info');
+      setStep(1);
+
+      const uploadData = await callClaude(apiKey,
+        `Call the higgsfield media_upload tool with method "upload_url", filename "${file.name}", content_type "image/png". Return only the raw tool result.`
+      );
+
+      const fullText = uploadData.content.map(b => b.text || (b.type === 'mcp_tool_result' ? JSON.stringify(b.content) : '')).join(' ');
+      const ids = extractUUIDs(fullText);
+      const uploadUrl = extractUploadUrl(fullText);
+
+      if (!ids.length || !uploadUrl) throw new Error(`Could not get upload URL for ${file.name}. Check your API keys.`);
+
+      const mediaId = ids[0];
+      const b64 = await fileToBase64(file);
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
+
+      const putResp = await fetch(uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'image/png' },
+        body: bytes.buffer
+      });
+
+      if (!putResp.ok) throw new Error(`Upload failed for ${file.name}: HTTP ${putResp.status}`);
+      mediaIds.push(mediaId);
+    }
+
+    setStatus('Confirming uploads...', 'info');
+    setStep(2);
+
+    await callClaude(apiKey,
+      `Call the higgsfield media_confirm tool with type "image" and media_ids ${JSON.stringify(mediaIds)}. Return the result.`
+    );
+
+    setStatus(`Generating ${count} image${count > 1 ? 's' : ''} — this takes 20–60 seconds...`, 'info');
+    setStep(3);
+
+    const mediasPayload = mediaIds.map(id => ({ value: id, role: 'image' }));
+
+    const genData = await callClaude(apiKey,
+      `Call the higgsfield generate_image tool with:
+model: "${model}"
+prompt: "${prompt.replace(/"/g, '\\"')}"
+aspect_ratio: "${ratio}"
+count: ${count}
+medias: ${JSON.stringify(mediasPayload)}
+Return only the tool result JSON.`
+    );
+
+    const genText = genData.content.map(b => b.text || '').join(' ');
+    const jobIds = extractUUIDs(genText);
+    const jobId = jobIds[0] || 'unknown';
+
+    const timestamp = new Date().toLocaleTimeString();
+
+    document.getElementById('resultBox').style.display = 'block';
+    document.getElementById('resultBox').innerHTML =
+      `✓ Generation submitted\nJob ID: ${jobId}\nModel: ${model} · Ratio: ${ratio} · Count: ${count}\n\nView results → higgsfield.ai → Generations tab`;
+
+    setStatus(`Done! ${count} image${count > 1 ? 's' : ''} submitted to Higgsfield.`, 'success');
+    document.getElementById('progressSteps').classList.remove('visible');
+
+    addHistory({
+      id: jobId,
+      prompt: prompt,
+      model: model,
+      ratio: ratio,
+      count: count,
+      time: timestamp,
+      product: document.getElementById('productDesc').value.trim().substring(0, 60)
+    });
+
+  } catch (err) {
+    setStatus('Error: ' + err.message, 'error');
+    document.getElementById('progressSteps').classList.remove('visible');
+  } finally {
+    btn.textContent = 'Generate in Higgsfield →';
+    checkReady();
+  }
+}
+
+// ── HISTORY ──
+function addHistory(entry) {
+  history.unshift(entry);
+  if (history.length > 20) history = history.slice(0, 20);
+  localStorage.setItem('hf_history', JSON.stringify(history));
+  renderHistory();
+}
+
+function clearHistory() {
+  history = [];
+  localStorage.removeItem('hf_history');
+  renderHistory();
+}
+
+function renderHistory() {
+  const el = document.getElementById('historyList');
+  if (!history.length) {
+    el.innerHTML = '<div class="empty-state">No generations yet — your history will appear here</div>';
+    return;
+  }
+  el.innerHTML = history.map(h => `
+    <div class="history-item">
+      <div class="hi-meta">
+        <span class="hi-label">${h.model} · ${h.ratio} · ${h.count}x</span>
+        <span class="hi-time">${h.time}</span>
+      </div>
+      <div class="hi-prompt">${h.prompt}</div>
+      <div class="hi-jobid">Job: ${h.id}</div>
+    </div>
+  `).join('');
+}
+
+// ── START ──
+init();
+</script>
+</body>
+</html>
