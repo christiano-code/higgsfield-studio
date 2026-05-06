@@ -1132,14 +1132,16 @@ Extra: ${customExtra || 'none'}`;
   }
 
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    const resp = await fetch('/api/proxy', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        endpoint: 'https://api.anthropic.com/v1/messages',
+        headers: {
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01'
+        },
+        body: {
         model: 'claude-sonnet-4-20250514',
         max_tokens: 500,
         messages: [{
@@ -1163,6 +1165,7 @@ Rules:
 - Keep it under 120 words
 - Never use markdown formatting`
         }]
+        }
       })
     });
 
@@ -1213,19 +1216,22 @@ async function fileToBase64(file) {
 
 // ── CALL CLAUDE WITH MCP ──
 async function callClaude(apiKey, message) {
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+  const resp = await fetch('/api/proxy', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'anthropic-beta': 'mcp-client-2025-04-04'
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1000,
-      mcp_servers: [{ type: 'url', url: 'https://mcp.higgsfield.ai/mcp', name: 'higgsfield' }],
-      messages: [{ role: 'user', content: message }]
+      endpoint: 'https://api.anthropic.com/v1/messages',
+      headers: {
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-beta': 'mcp-client-2025-04-04'
+      },
+      body: {
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        mcp_servers: [{ type: 'url', url: 'https://mcp.higgsfield.ai/mcp', name: 'higgsfield' }],
+        messages: [{ role: 'user', content: message }]
+      }
     })
   });
   if (!resp.ok) {
@@ -1399,4 +1405,3 @@ init();
 </script>
 </body>
 </html>
-
